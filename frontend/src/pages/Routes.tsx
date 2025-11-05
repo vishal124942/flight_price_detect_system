@@ -256,6 +256,7 @@ const Routes = () => {
 
       {modalOpen && (
         <RouteModal
+          isOpen={modalOpen}
           onClose={() => setModalOpen(false)}
           onSubmit={handleCreateRoute}
         />
