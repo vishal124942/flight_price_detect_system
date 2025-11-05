@@ -104,18 +104,8 @@ export const api = {
   },
 
   getDashboardStats: async (): Promise<DashboardStats> => {
-    const routes = await api.getRoutes();
-    const alerts = await api.getAlerts(1000);
-    
-    const now = new Date();
-    const oneDayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-    
-    return {
-      total_routes: routes.length,
-      active_routes: routes.filter(r => r.is_active).length,
-      total_alerts: alerts.length,
-      recent_alerts: alerts.filter(a => new Date(a.created_at) > oneDayAgo).length,
-    };
+    const response = await apiClient.get('/dashboard/stats');
+    return response.data;
   },
 };
 

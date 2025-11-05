@@ -7,65 +7,76 @@ This is a production-ready flight price monitoring system built for Docker deplo
 ## Project Status
 
 - **Created**: November 5, 2025
-- **Status**: Complete and ready for client delivery
+- **Updated**: November 5, 2025 - Added modern React frontend
+- **Status**: Complete with frontend and backend - ready for client delivery
 - **Target Deployment**: Docker Compose (not Replit-native)
 
 ## Architecture
 
 ### Core Components
 
-1. **FastAPI REST API** (`app/main.py`, `app/api/`)
+1. **React Frontend** (`frontend/`)
+   - Modern responsive UI with Tailwind CSS
+   - Dashboard with statistics and recent alerts
+   - Routes management (add, view, delete)
+   - Alerts page with filtering
+   - TypeScript for type safety
+   - Nginx for production serving
+
+2. **FastAPI REST API** (`app/main.py`, `app/api/`)
    - Manages monitored routes
    - Provides alert retrieval
    - Health checks and monitoring
 
-2. **Flight API Integrations** (`app/services/flight_apis.py`)
+3. **Flight API Integrations** (`app/services/flight_apis.py`)
    - Kiwi/Tequila API client
    - Amadeus API client with OAuth
    - Duffel API client
    - Aggregator with fallback logic
 
-3. **Price Analysis Engine** (`app/services/price_analyzer.py`)
+4. **Price Analysis Engine** (`app/services/price_analyzer.py`)
    - Historical baseline calculation
    - Price drop detection
    - Error fare identification (40-70% threshold)
    - Confidence scoring
 
-4. **Alert System** (`app/services/alerts.py`)
+5. **Alert System** (`app/services/alerts.py`)
    - Telegram bot integration
    - Email (SendGrid/Resend)
    - Webhook dispatching
    - Multi-channel delivery
 
-5. **Celery Workers** (`app/workers/`)
+6. **Celery Workers** (`app/workers/`)
    - Automated price monitoring
    - Scheduled tasks via Celery Beat
    - Async job processing
 
-6. **Database Models** (`app/models/`)
+7. **Database Models** (`app/models/`)
    - PostgreSQL with SQLAlchemy ORM
    - Alembic migrations
    - Indexed for performance
 
 ## Current Replit Setup
 
-The project includes a workflow running the FastAPI server for local testing purposes, but the intended deployment is via Docker Compose.
+The project includes a workflow running the React frontend for local testing and development.
 
 **Active Workflow**:
-- Name: `api`
-- Command: `uvicorn app.main:app --host 0.0.0.0 --port 5000 --reload`
-- Purpose: Local testing only
+- Name: `frontend`
+- Command: `cd frontend && npm run dev`
+- Port: 5000
+- Purpose: Frontend development and testing
 
 ## Docker Deployment
 
 The project is fully containerized:
 
 ### Services
-1. **API** - FastAPI application (port 8000)
-2. **Celery Worker** - Background task processor
-3. **Celery Beat** - Scheduler for periodic tasks
-4. **PostgreSQL** - Primary database
-5. **Redis** - Cache and message broker
+1. **Frontend** - React application with Nginx (port 3000)
+2. **API** - FastAPI application (port 8000)
+3. **Celery Worker** - Background task processor
+4. **Celery Beat** - Scheduler for periodic tasks
+5. **PostgreSQL** - Primary database
+6. **Redis** - Cache and message broker
 
 ### Deployment Command
 ```bash
@@ -74,6 +85,11 @@ docker-compose up -d
 
 ## Key Features Implemented
 
+✅ Modern React frontend with TypeScript and Tailwind CSS
+✅ Dashboard with statistics and recent alerts
+✅ Routes management UI (add, view, delete)
+✅ Alerts page with filtering
+✅ Responsive design (mobile, tablet, desktop)
 ✅ Multi-API flight search (Kiwi, Amadeus, Duffel)
 ✅ PostgreSQL database with full schema
 ✅ Redis caching layer
@@ -85,9 +101,9 @@ docker-compose up -d
 ✅ Webhook alerts
 ✅ REST API with full CRUD
 ✅ Celery workers and scheduler
-✅ Docker Compose configuration
+✅ Docker Compose configuration (6 services)
 ✅ Alembic migrations
-✅ Unit tests
+✅ Unit tests (21 tests, all passing)
 ✅ Comprehensive documentation
 
 ## Configuration
@@ -103,6 +119,15 @@ All configuration via `.env` file:
 ## File Structure
 
 ```
+├── frontend/             # React frontend application
+│   ├── src/
+│   │   ├── components/   # Reusable UI components
+│   │   ├── pages/        # Page components
+│   │   ├── services/     # API client
+│   │   └── App.tsx       # Main app and routing
+│   ├── Dockerfile        # Frontend container
+│   ├── nginx.conf        # Nginx configuration
+│   └── package.json      # NPM dependencies
 ├── app/
 │   ├── api/              # FastAPI routes
 │   ├── models/           # Database models
@@ -112,10 +137,13 @@ All configuration via `.env` file:
 │   ├── config.py         # Settings
 │   └── main.py           # FastAPI app
 ├── alembic/              # Database migrations
-├── tests/                # Unit tests
+├── tests/                # Unit tests (backend)
 ├── docs/                 # Documentation
-├── Dockerfile            # Container definition
-├── docker-compose.yml    # Multi-service orchestration
+│   ├── SETUP_GUIDE.md    # Setup instructions
+│   ├── API_DOCUMENTATION.md  # API reference
+│   └── FRONTEND_GUIDE.md # Frontend user guide
+├── Dockerfile            # Backend container definition
+├── docker-compose.yml    # Multi-service orchestration (6 services)
 ├── requirements.txt      # Python dependencies
 ├── .env.example          # Environment template
 └── README.md             # Main documentation
@@ -131,20 +159,24 @@ All configuration via `.env` file:
 
 ## Client Delivery Checklist
 
+✅ Modern React frontend with responsive design
+✅ Dashboard, Routes, and Alerts pages
 ✅ Full source code with modular structure
-✅ Dockerfile + docker-compose.yml
+✅ Dockerfiles + docker-compose.yml (6 services)
 ✅ Database schema + Alembic migrations
 ✅ REST API endpoints
-✅ All three alert channels
-✅ README + setup guide + API docs
+✅ All three alert channels (Telegram, Email, Webhook)
+✅ README + setup guide + API docs + frontend guide
 ✅ .env.example with all variables
-✅ Unit tests for core modules
+✅ Unit tests for core modules (21 tests passing)
 ✅ Clean, documented code
+✅ Production-ready Nginx configuration
 
 ## Development Notes
 
 - Project built in Replit but designed for Docker deployment
-- Workflow configured for local API testing only
+- Frontend workflow running on port 5000 for development
 - PostgreSQL database available in Replit environment
-- Python 3.11 installed with all dependencies
-- No UI required (API-only as per spec)
+- Python 3.11 and Node.js 20 installed with all dependencies
+- Modern React frontend added to complement the API
+- Frontend works with both local development and Docker deployment

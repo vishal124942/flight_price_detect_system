@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 from typing import List
-from datetime import datetime
+from datetime import datetime, timedelta
 from pydantic import BaseModel, Field
 from app.models import get_db, MonitoredRoute, PriceAlert
 import structlog
@@ -127,6 +128,27 @@ async def get_alert(alert_id: int, db: Session = Depends(get_db)):
     if not alert:
         raise HTTPException(status_code=404, detail="Alert not found")
     return alert
+
+
+@router.get("/dashboard/stats")
+async def get_dashboard_stats(db: Session = Depends(get_db)):
+    total_routes = db.query(func.count(MonitoredRoute.id)).scalar()
+    active_routes = db.query(func.count(MonitoredRoute.id)).filter(
+        MonitoredRoute.is_active == True
+    ).scalar()
+    total_alerts = db.query(func.count(PriceAlert.id)).scalar()
+    
+    one_day_ago = datetime.utcnow() - timedelta(days=1)
+    recent_alerts = db.query(func.count(PriceAlert.id)).filter(
+        PriceAlert.created_at >= one_day_ago
+    ).scalar()
+    
+    return {
+        "total_routes": total_routes or 0,
+        "active_routes": active_routes or 0,
+        "total_alerts": total_alerts or 0,
+        "recent_alerts": recent_alerts or 0,
+    }
 
 
 @router.get("/health")
