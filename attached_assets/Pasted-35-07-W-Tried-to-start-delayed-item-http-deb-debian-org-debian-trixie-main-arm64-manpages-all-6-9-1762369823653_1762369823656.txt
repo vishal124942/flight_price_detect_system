@@ -1,0 +1,80 @@
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 W: Tried to start delayed item http://deb.debian.org/debian trixie/main arm64 manpages all 6.9.1-1, but failed
+35.07 E: Failed to fetch http://deb.debian.org/debian/pool/main/s/sensible-utils/sensible-utils_0.0.25_all.deb  Hash Sum mismatch
+35.07    Hashes of expected file:
+35.07     - SHA256:873a9b73c3478cc3148cdbf5cc2084949a0a8e4fa16131d1cbc895d2f1f3470e
+35.07     - MD5Sum:1bc74983fca8bf2f6df6f871bca29d13 [weak]
+35.07     - Filesize:24992 [weak]
+35.07    Hashes of received file:
+35.07     - SHA256:0a21cad1e0c8f65a956c05995d740381fa6e39d3d1627cc0f99cf90ee9655200
+35.07     - MD5Sum:a06fa59f0cfce0ee41c1245926be6b73 [weak]
+35.07     - Filesize:24992 [weak]
+35.07    Last modification reported: Mon, 21 Apr 2025 15:28:56 +0000
+35.07 E: Failed to fetch http://deb.debian.org/debian/pool/main/k/krb5/krb5-locales_1.21.3-5_all.deb  Hash Sum mismatch
+35.07    Hashes of expected file:
+35.07     - SHA256:398a9750066cedcb3ce4724bb4c1c6e66ed44294835d75276d5cac0dc9662b90
+35.07     - MD5Sum:e0ce24e4b91a33f66d7743f688070da4 [weak]
+35.07     - Filesize:100948 [weak]
+35.07    Hashes of received file:
+35.07     - SHA256:5fc0c77c623b3a191bd6f95c8b775d857be89e19145b7c2bb231835576516189
+35.07     - MD5Sum:0be247c86bcf4d64ad41721b77eb99f6 [weak]
+35.07     - Filesize:100948 [weak]
+35.07    Last modification reported: Thu, 13 Mar 2025 07:40:49 +0000
+35.07 E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?

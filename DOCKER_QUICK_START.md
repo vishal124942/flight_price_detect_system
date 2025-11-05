@@ -91,6 +91,36 @@ docker-compose down -v
 docker-compose up -d
 ```
 
+### Problem: APT Hash Sum Mismatch or Package Download Errors
+
+If you see errors like:
+- `Hash Sum mismatch`
+- `Failed to fetch http://deb.debian.org/debian/pool/...`
+- `Unable to fetch some archives`
+
+**Solution 1**: Retry the build (often just a temporary mirror issue)
+```bash
+docker-compose build --no-cache
+```
+
+**Solution 2**: If the error persists, wait 10-30 minutes and retry
+(Debian mirrors update periodically and can have temporary inconsistencies)
+
+**Solution 3**: Use Docker BuildKit with retry
+```bash
+DOCKER_BUILDKIT=1 docker-compose build --no-cache
+docker-compose up -d
+```
+
+**Solution 4**: Clean everything and rebuild
+```bash
+docker system prune -a
+docker-compose build --no-cache
+docker-compose up -d
+```
+
+**Note**: These warnings about "delayed item manpages" are harmless and can be ignored. The critical errors are the hash sum mismatches, which are usually transient.
+
 ## 📦 Services Overview
 
 The application runs 6 containers:
