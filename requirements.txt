@@ -8,7 +8,7 @@ celery==5.3.4
 pydantic==2.5.0
 pydantic-settings==2.1.0
 python-dotenv==1.0.0
-httpx==0.25.1
+httpx==0.25.2
 python-telegram-bot==20.7
 sendgrid==6.11.0
 python-dateutil==2.8.2
