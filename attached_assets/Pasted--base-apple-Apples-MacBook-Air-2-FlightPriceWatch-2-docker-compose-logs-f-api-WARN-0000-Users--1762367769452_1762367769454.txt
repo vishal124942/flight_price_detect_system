@@ -1,0 +1,160 @@
+(base) apple@Apples-MacBook-Air-2 FlightPriceWatch 2 % docker-compose logs -f api
+WARN[0000] /Users/apple/Downloads/FlightPriceWatch 2/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+flight_monitor_api  | INFO:     Will watch for changes in these directories: ['/app']
+flight_monitor_api  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+flight_monitor_api  | INFO:     Started reloader process [1] using WatchFiles
+flight_monitor_api  | Process SpawnProcess-1:
+flight_monitor_api  | Traceback (most recent call last):
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 145, in __init__
+flight_monitor_api  |     self._dbapi_connection = engine.raw_connection()
+flight_monitor_api  |                              ^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3292, in raw_connection
+flight_monitor_api  |     return self.pool.connect()
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 452, in connect
+flight_monitor_api  |     return _ConnectionFairy._checkout(self)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 1269, in _checkout
+flight_monitor_api  |     fairy = _ConnectionRecord.checkout(pool)
+flight_monitor_api  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 716, in checkout
+flight_monitor_api  |     rec = pool._do_get()
+flight_monitor_api  |           ^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 169, in _do_get
+flight_monitor_api  |     with util.safe_reraise():
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 146, in __exit__
+flight_monitor_api  |     raise exc_value.with_traceback(exc_tb)
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 167, in _do_get
+flight_monitor_api  |     return self._create_connection()
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 393, in _create_connection
+flight_monitor_api  |     return _ConnectionRecord(self)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 678, in __init__
+flight_monitor_api  |     self.__connect()
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 902, in __connect
+flight_monitor_api  |     with util.safe_reraise():
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 146, in __exit__
+flight_monitor_api  |     raise exc_value.with_traceback(exc_tb)
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 898, in __connect
+flight_monitor_api  |     self.dbapi_connection = connection = pool._invoke_creator(self)
+flight_monitor_api  |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 637, in connect
+flight_monitor_api  |     return dialect.connect(*cargs, **cparams)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 616, in connect
+flight_monitor_api  |     return self.loaded_dbapi.connect(*cargs, **cparams)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+flight_monitor_api  |     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  | psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: Connection refused
+flight_monitor_api  |   Is the server running on that host and accepting TCP/IP connections?
+flight_monitor_api  | connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+flight_monitor_api  |   Is the server running on that host and accepting TCP/IP connections?
+flight_monitor_api  | 
+flight_monitor_api  | 
+flight_monitor_api  | The above exception was the direct cause of the following exception:
+flight_monitor_api  | 
+flight_monitor_api  | Traceback (most recent call last):
+flight_monitor_api  |   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+flight_monitor_api  |     self.run()
+flight_monitor_api  |   File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+flight_monitor_api  |     self._target(*self._args, **self._kwargs)
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/_subprocess.py", line 76, in subprocess_started
+flight_monitor_api  |     target(sockets=sockets)
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 61, in run
+flight_monitor_api  |     return asyncio.run(self.serve(sockets=sockets))
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+flight_monitor_api  |     return runner.run(main)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+flight_monitor_api  |     return self._loop.run_until_complete(task)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 68, in serve
+flight_monitor_api  |     config.load()
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/config.py", line 467, in load
+flight_monitor_api  |     self.loaded_app = import_from_string(self.app)
+flight_monitor_api  |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/uvicorn/importer.py", line 21, in import_from_string
+flight_monitor_api  |     module = importlib.import_module(module_str)
+flight_monitor_api  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+flight_monitor_api  |     return _bootstrap._gcd_import(name[level:], package, level)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+flight_monitor_api  |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+flight_monitor_api  |   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+flight_monitor_api  |   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+flight_monitor_api  |   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+flight_monitor_api  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+flight_monitor_api  |   File "/app/app/main.py", line 16, in <module>
+flight_monitor_api  |     Base.metadata.create_all(bind=engine)
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/schema.py", line 5828, in create_all
+flight_monitor_api  |     bind._run_ddl_visitor(
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3242, in _run_ddl_visitor
+flight_monitor_api  |     with self.begin() as conn:
+flight_monitor_api  |   File "/usr/local/lib/python3.11/contextlib.py", line 137, in __enter__
+flight_monitor_api  |     return next(self.gen)
+flight_monitor_api  |            ^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3232, in begin
+flight_monitor_api  |     with self.connect() as conn:
+flight_monitor_api  |          ^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3268, in connect
+flight_monitor_api  |     return self._connection_cls(self)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 147, in __init__
+flight_monitor_api  |     Connection._handle_dbapi_exception_noconnection(
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2430, in _handle_dbapi_exception_noconnection
+flight_monitor_api  |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 145, in __init__
+flight_monitor_api  |     self._dbapi_connection = engine.raw_connection()
+flight_monitor_api  |                              ^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3292, in raw_connection
+flight_monitor_api  |     return self.pool.connect()
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 452, in connect
+flight_monitor_api  |     return _ConnectionFairy._checkout(self)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 1269, in _checkout
+flight_monitor_api  |     fairy = _ConnectionRecord.checkout(pool)
+flight_monitor_api  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 716, in checkout
+flight_monitor_api  |     rec = pool._do_get()
+flight_monitor_api  |           ^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 169, in _do_get
+flight_monitor_api  |     with util.safe_reraise():
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 146, in __exit__
+flight_monitor_api  |     raise exc_value.with_traceback(exc_tb)
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/impl.py", line 167, in _do_get
+flight_monitor_api  |     return self._create_connection()
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 393, in _create_connection
+flight_monitor_api  |     return _ConnectionRecord(self)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 678, in __init__
+flight_monitor_api  |     self.__connect()
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 902, in __connect
+flight_monitor_api  |     with util.safe_reraise():
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 146, in __exit__
+flight_monitor_api  |     raise exc_value.with_traceback(exc_tb)
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 898, in __connect
+flight_monitor_api  |     self.dbapi_connection = connection = pool._invoke_creator(self)
+flight_monitor_api  |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/create.py", line 637, in connect
+flight_monitor_api  |     return dialect.connect(*cargs, **cparams)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 616, in connect
+flight_monitor_api  |     return self.loaded_dbapi.connect(*cargs, **cparams)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  |   File "/usr/local/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+flight_monitor_api  |     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+flight_monitor_api  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+flight_monitor_api  | sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: Connection refused
+flight_monitor_api  |   Is the server running on that host and accepting TCP/IP connections?
+flight_monitor_api  | connection to server at "localhost" (127.0.0.1), port 5432 failed: Connection refused
+flight_monitor_api  |   Is the server running on that host and accepting TCP/IP connections?
+flight_monitor_api  | 
+flight_monitor_api  | (Background on this error at: https://sqlalche.me/e/20/e3q8)
