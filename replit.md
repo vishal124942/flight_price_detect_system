@@ -78,10 +78,27 @@ The project is fully containerized:
 5. **PostgreSQL** - Primary database
 6. **Redis** - Cache and message broker
 
-### Deployment Command
+### Deployment Commands
+
+**First time or after code changes:**
 ```bash
+docker-compose build --no-cache
 docker-compose up -d
 ```
+
+**Quick restart:**
+```bash
+docker-compose restart
+```
+
+**IMPORTANT**: If the frontend shows no colors, rebuild without cache:
+```bash
+docker-compose down
+docker-compose build --no-cache frontend
+docker-compose up -d
+```
+
+See `DOCKER_QUICK_START.md` for detailed troubleshooting.
 
 ## Key Features Implemented
 
