@@ -4,6 +4,7 @@ A standalone, production-ready system that monitors flight prices across multipl
 
 ## Features
 
+- **Modern Web Interface**: React-based dashboard for managing routes and viewing alerts
 - **Multi-API Integration**: Aggregates flight data from Kiwi/Tequila, Amadeus, and Duffel APIs with intelligent fallback
 - **Smart Price Analysis**: 
   - Historical baseline calculation using configurable rolling windows
@@ -54,6 +55,7 @@ A standalone, production-ready system that monitors flight prices across multipl
 
 ## Tech Stack
 
+- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, React Router
 - **Backend**: Python 3.11, FastAPI, SQLAlchemy, Celery
 - **Database**: PostgreSQL (with Alembic migrations)
 - **Cache/Queue**: Redis
@@ -88,7 +90,8 @@ cp .env.example .env
 docker-compose up -d
 ```
 
-4. **Access the API**
+4. **Access the application**
+- Frontend Dashboard: http://localhost:3000
 - API: http://localhost:8000
 - API Documentation: http://localhost:8000/docs
 - Health Check: http://localhost:8000/health

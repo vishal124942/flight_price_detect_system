@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FiX } from 'react-icons/fi';
-import { RouteCreate } from '../services/api';
+import type { RouteCreate } from '../services/api';
 
 interface RouteModalProps {
   isOpen: boolean;

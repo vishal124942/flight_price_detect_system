@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FiRefreshCw, FiExternalLink } from 'react-icons/fi';
-import { api, PriceAlert } from '../services/api';
+import { api } from '../services/api';
+import type { PriceAlert } from '../services/api';
 import { format } from 'date-fns';
 
 const Alerts = () => {

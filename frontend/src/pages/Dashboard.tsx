@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FiMapPin, FiCheckCircle, FiBell, FiTrendingUp } from 'react-icons/fi';
-import { api, DashboardStats, PriceAlert } from '../services/api';
+import { api } from '../services/api';
+import type { DashboardStats, PriceAlert } from '../services/api';
 import { format } from 'date-fns';
 
 const Dashboard = () => {

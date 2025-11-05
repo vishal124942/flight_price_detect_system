@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FiPlus, FiTrash2, FiRefreshCw } from 'react-icons/fi';
-import { api, MonitoredRoute, RouteCreate } from '../services/api';
+import { api } from '../services/api';
+import type { MonitoredRoute, RouteCreate } from '../services/api';
 import { format } from 'date-fns';
 import RouteModal from '../components/RouteModal';
 
