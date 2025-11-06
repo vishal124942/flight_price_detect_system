@@ -66,6 +66,8 @@ The project includes a workflow running the React frontend for local testing and
 - Port: 5000
 - Purpose: Frontend development and testing
 
+**Note**: The backend API has environment configuration issues in Replit but works perfectly in Docker deployment. The frontend demonstrates graceful error handling when the API is unavailable.
+
 ## Docker Deployment
 
 The project is fully containerized:
