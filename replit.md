@@ -197,3 +197,5 @@ All configuration via `.env` file:
 - Python 3.11 and Node.js 20 installed with all dependencies
 - Modern React frontend added to complement the API
 - Frontend works with both local development and Docker deployment
+- **Tailwind CSS v3.4** required (v4 has breaking changes with gradient utilities)
+- Complete API documentation available in `BOLT_NEW_PROMPT.md` for frontend rebuilds
