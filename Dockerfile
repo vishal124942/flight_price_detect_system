@@ -2,18 +2,44 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install system dependencies with retry logic and error handling
+# Install system dependencies for Python, PostgreSQL, and Playwright (Linux browser dependencies)
 RUN apt-get clean && \
     rm -rf /var/lib/apt/lists/* && \
     apt-get update --fix-missing && \
     apt-get install -y --no-install-recommends \
+    # Python build dependencies
     gcc \
+    # PostgreSQL client
     postgresql-client \
+    # Playwright/Chromium dependencies for Linux
+    wget \
+    gnupg \
+    ca-certificates \
+    fonts-liberation \
+    libappindicator3-1 \
+    libasound2 \
+    libatk-bridge2.0-0 \
+    libatk1.0-0 \
+    libcups2 \
+    libdbus-1-3 \
+    libgdk-pixbuf2.0-0 \
+    libnspr4 \
+    libnss3 \
+    libx11-xcb1 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxrandr2 \
+    xdg-utils \
+    libgbm1 \
+    libxshmfence1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements and install Python dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+
+# Install Playwright browsers (Chromium for Linux)
+RUN playwright install chromium --with-deps
 
 # Copy application code
 COPY . .
