@@ -3,6 +3,7 @@ version: '3.8'
 services:
   postgres:
     image: postgres:15-alpine
+    platform: linux/arm64
     container_name: flight_monitor_db
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-flight_monitor}
@@ -20,6 +21,7 @@ services:
 
   redis:
     image: redis:7-alpine
+    platform: linux/arm64
     container_name: flight_monitor_redis
     ports:
       - "6380:6379"
@@ -31,6 +33,7 @@ services:
 
   api:
     build: .
+    platform: linux/arm64
     container_name: flight_monitor_api
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     env_file:
@@ -48,6 +51,7 @@ services:
 
   celery_worker:
     build: .
+    platform: linux/arm64
     container_name: flight_monitor_worker
     command: celery -A app.workers.celery_app worker --loglevel=info
     env_file:
@@ -63,6 +67,7 @@ services:
 
   celery_beat:
     build: .
+    platform: linux/arm64
     container_name: flight_monitor_beat
     command: celery -A app.workers.celery_app beat --loglevel=info
     env_file:
@@ -78,7 +83,7 @@ services:
 
   frontend:
     build: ./frontend
-    platform: linux/amd64
+    platform: linux/arm64
     container_name: flight_monitor_frontend
     ports:
       - "3000:80"
