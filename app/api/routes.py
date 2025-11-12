@@ -15,8 +15,8 @@ router = APIRouter()
 class MonitoredRouteCreate(BaseModel):
     origin: str = Field(..., description="Origin airport code (IATA)")
     destination: str = Field(..., description="Destination airport code (IATA)")
-    departure_date: datetime = Field(..., description="Departure date")
-    return_date: datetime | None = Field(None, description="Return date (optional)")
+    departure_date: str = Field(..., description="Departure date (YYYY-MM-DD)")
+    return_date: str | None = Field(None, description="Return date (YYYY-MM-DD, optional)")
     cabin_class: str = Field("economy", description="Cabin class: economy, business, first")
     adults: int = Field(1, ge=1, le=9, description="Number of adult passengers")
     children: int = Field(0, ge=0, le=9, description="Number of children")
@@ -66,7 +66,13 @@ async def create_monitored_route(
     route_data: MonitoredRouteCreate,
     db: Session = Depends(get_db)
 ):
-    route = MonitoredRoute(**route_data.dict())
+    # Convert string dates to datetime objects
+    route_dict = route_data.dict()
+    route_dict['departure_date'] = datetime.fromisoformat(route_dict['departure_date'])
+    if route_dict.get('return_date'):
+        route_dict['return_date'] = datetime.fromisoformat(route_dict['return_date'])
+    
+    route = MonitoredRoute(**route_dict)
     db.add(route)
     db.commit()
     db.refresh(route)
