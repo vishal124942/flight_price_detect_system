@@ -34,14 +34,23 @@ services:
 
 **frontend/Dockerfile:**
 ```dockerfile
-# Before (no platform specification)
+# Correct approach - NO platform in Dockerfile
+# Platform is specified in docker-compose.yml instead
 FROM node:20-alpine AS builder
 FROM nginx:alpine
 
-# After (AMD64 specified)
-FROM --platform=linux/amd64 node:20-alpine AS builder
-FROM --platform=linux/amd64 nginx:alpine
+# ✅ This is the Docker-recommended approach
+# docker-compose.yml handles platform specification:
+#   frontend:
+#     platform: linux/amd64
 ```
+
+**Why this matters:**
+Docker warns against hardcoding `--platform` in Dockerfiles because:
+- It reduces flexibility
+- Makes images architecture-specific
+- Prevents multi-platform builds
+- docker-compose.yml is the proper place for platform specification
 
 ## How to Deploy Now
 
