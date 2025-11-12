@@ -92,7 +92,7 @@ class KiwiAPI(FlightAPIBase):
 
 
 class AmadeusAPI(FlightAPIBase):
-    BASE_URL = "https://api.amadeus.com"
+    BASE_URL = "https://test.api.amadeus.com"
     
     def __init__(self):
         super().__init__()
