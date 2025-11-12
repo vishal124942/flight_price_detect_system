@@ -38,7 +38,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Install Playwright browsers (Chromium for Linux)
-RUN playwright install chromium --with-deps
+# Note: We already installed system deps above, so no --with-deps flag needed
+RUN playwright install chromium
 
 # Copy application code
 COPY . .
