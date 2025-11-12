@@ -171,6 +171,7 @@ def create_price_history(db):
                 currency='USD',
                 airline=random.choice(airlines),
                 booking_url=f'https://www.google.com/flights?hl=en#flt={route.origin}.{route.destination}',
+                api_source='demo',
                 checked_at=datetime.now() - timedelta(days=days_ago)
             )
             db.add(history)
