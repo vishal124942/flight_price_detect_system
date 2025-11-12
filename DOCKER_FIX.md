@@ -19,6 +19,7 @@ Updated all `platform` specifications in `docker-compose.yml` from `linux/arm64`
 
 ### Changes Made
 
+**docker-compose.yml:**
 ```yaml
 # Before (ARM64)
 services:
@@ -29,6 +30,17 @@ services:
 services:
   postgres:
     platform: linux/amd64  # ✅ Correct for x86_64 systems
+```
+
+**frontend/Dockerfile:**
+```dockerfile
+# Before (no platform specification)
+FROM node:20-alpine AS builder
+FROM nginx:alpine
+
+# After (AMD64 specified)
+FROM --platform=linux/amd64 node:20-alpine AS builder
+FROM --platform=linux/amd64 nginx:alpine
 ```
 
 ## How to Deploy Now

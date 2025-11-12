@@ -2,7 +2,7 @@
 
 ## ✅ Issue Fixed!
 
-The architecture mismatch has been resolved. Your `docker-compose.yml` is now configured for **x86_64 (AMD64)** Linux systems.
+The architecture mismatch has been resolved. Both `docker-compose.yml` and `frontend/Dockerfile` are now configured for **x86_64 (AMD64)** Linux systems.
 
 ---
 
