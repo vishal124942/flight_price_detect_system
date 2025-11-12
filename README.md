@@ -6,12 +6,12 @@ A standalone, production-ready system that monitors flight prices across multipl
 
 - **Modern Web Interface**: React-based dashboard for managing routes and viewing alerts
 - **Multi-API Integration**: Aggregates flight data from Kiwi/Tequila, Amadeus, and Duffel APIs with intelligent fallback
-- **Smart Price Analysis**: 
+- **Smart Price Analysis**:
   - Historical baseline calculation using configurable rolling windows
   - Abnormal price drop detection with customizable thresholds
   - Error fare identification (40-70% below average prices)
   - Confidence scoring based on data quality
-- **Multi-Channel Alerts**: 
+- **Multi-Channel Alerts**:
   - Telegram bot notifications
   - Email alerts (SendGrid/Resend)
   - Webhook dispatching
@@ -74,23 +74,20 @@ A standalone, production-ready system that monitors flight prices across multipl
 ### Installation
 
 1. **Clone the repository**
+
 ```bash
 git clone <repository-url>
 cd flight-price-monitor
 ```
 
-2. **Configure environment variables**
-```bash
-cp .env.example .env
-# Edit .env with your API keys and configuration
-```
+2. **Start all services**
 
-3. **Start all services**
 ```bash
 docker-compose up -d
 ```
 
 4. **Access the application**
+
 - Frontend Dashboard: http://localhost:3000
 - API: http://localhost:8000
 - API Documentation: http://localhost:8000/docs
@@ -101,12 +98,14 @@ docker-compose up -d
 Edit `.env` file with your credentials:
 
 #### Required Configuration
+
 ```bash
 DATABASE_URL=postgresql://flight_monitor:changeme@postgres:5432/flight_monitor
 REDIS_URL=redis://redis:6379/0
 ```
 
 #### Flight APIs (at least one required)
+
 ```bash
 KIWI_API_KEY=your_kiwi_api_key
 AMADEUS_API_KEY=your_amadeus_key
@@ -115,6 +114,7 @@ DUFFEL_API_TOKEN=your_duffel_token
 ```
 
 #### Alert Channels (all optional)
+
 ```bash
 # Telegram
 TELEGRAM_BOT_TOKEN=your_bot_token
@@ -131,6 +131,7 @@ WEBHOOK_URL=https://your-endpoint.com/alerts
 ```
 
 #### Price Analysis Settings
+
 ```bash
 MIN_DROP_THRESHOLD=15          # Minimum % drop to trigger alert
 ERROR_FARE_THRESHOLD=40        # % below average for error fare
@@ -143,6 +144,7 @@ MONITOR_INTERVAL_MINUTES=15    # Check interval
 ### Routes
 
 **Create Monitored Route**
+
 ```bash
 POST /api/v1/routes
 Content-Type: application/json
@@ -159,16 +161,19 @@ Content-Type: application/json
 ```
 
 **List Monitored Routes**
+
 ```bash
 GET /api/v1/routes?active_only=true
 ```
 
 **Get Route Details**
+
 ```bash
 GET /api/v1/routes/{route_id}
 ```
 
 **Delete Route**
+
 ```bash
 DELETE /api/v1/routes/{route_id}
 ```
@@ -176,11 +181,13 @@ DELETE /api/v1/routes/{route_id}
 ### Alerts
 
 **List Alerts**
+
 ```bash
 GET /api/v1/alerts?route_id=1&limit=50
 ```
 
 **Get Alert Details**
+
 ```bash
 GET /api/v1/alerts/{alert_id}
 ```
@@ -188,6 +195,7 @@ GET /api/v1/alerts/{alert_id}
 ### Health
 
 **Health Check**
+
 ```bash
 GET /api/v1/health
 ```
@@ -204,11 +212,13 @@ GET /api/v1/health
 ### Migrations
 
 Create a new migration:
+
 ```bash
 alembic revision --autogenerate -m "description"
 ```
 
 Apply migrations:
+
 ```bash
 alembic upgrade head
 ```
@@ -226,8 +236,8 @@ Alerts include comprehensive information:
   "departure_date": "2025-12-15",
   "return_date": "2025-12-22",
   "airline": "BA",
-  "new_price": 350.00,
-  "old_price": 650.00,
+  "new_price": 350.0,
+  "old_price": 650.0,
   "drop_percentage": 46.2,
   "currency": "USD",
   "booking_url": "https://booking-link.com",
@@ -238,11 +248,13 @@ Alerts include comprehensive information:
 ## Testing
 
 Run tests:
+
 ```bash
 pytest tests/ -v
 ```
 
 Run with coverage:
+
 ```bash
 pytest tests/ --cov=app --cov-report=html
 ```
@@ -252,32 +264,38 @@ pytest tests/ --cov=app --cov-report=html
 ### Local Setup (without Docker)
 
 1. Install dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
 
 2. Set environment variables:
+
 ```bash
 export DATABASE_URL=postgresql://user:pass@localhost/flight_monitor
 export REDIS_URL=redis://localhost:6379/0
 ```
 
 3. Run migrations:
+
 ```bash
 alembic upgrade head
 ```
 
 4. Start API server:
+
 ```bash
 uvicorn app.main:app --reload
 ```
 
 5. Start Celery worker:
+
 ```bash
 celery -A app.workers.celery_app worker --loglevel=info
 ```
 
 6. Start Celery beat (scheduler):
+
 ```bash
 celery -A app.workers.celery_app beat --loglevel=info
 ```
@@ -321,16 +339,19 @@ docker-compose exec redis redis-cli
 ## Troubleshooting
 
 ### No flights found
+
 - Verify API keys are correct
 - Check API rate limits
 - Ensure airport codes are valid IATA codes
 
 ### Alerts not sending
+
 - Verify alert channel credentials (Telegram, Email, Webhook)
 - Check Celery worker logs for errors
 - Ensure Redis is running
 
 ### Database connection errors
+
 - Verify PostgreSQL is running
 - Check DATABASE_URL format
 - Ensure database exists and user has permissions

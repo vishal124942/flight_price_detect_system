@@ -114,6 +114,108 @@ async def delete_monitored_route(route_id: int, db: Session = Depends(get_db)):
     return None
 
 
+@router.post("/routes/{route_id}/check-now")
+async def check_route_now(route_id: int, db: Session = Depends(get_db)):
+    """Trigger immediate price check for a route (bypass Celery for testing)"""
+    import asyncio
+    from app.services.flight_apis import FlightAPIAggregator
+    from app.services.price_analyzer import PriceAnalyzer
+    from app.services.alerts import AlertDispatcher
+    from app.models import PriceHistory
+    
+    route = db.query(MonitoredRoute).filter(MonitoredRoute.id == route_id).first()
+    if not route:
+        raise HTTPException(status_code=404, detail="Route not found")
+    
+    if not route.is_active:
+        raise HTTPException(status_code=400, detail="Route is not active")
+    
+    aggregator = FlightAPIAggregator()
+    try:
+        logger.info(f"Manual price check triggered for route {route_id}")
+        
+        flights = await aggregator.search_all(
+            origin=route.origin,
+            destination=route.destination,
+            departure_date=route.departure_date,
+            return_date=route.return_date,
+            adults=route.adults,
+            cabin_class=route.cabin_class
+        )
+        
+        if not flights:
+            return {"status": "no_flights", "message": "No flights found from any API"}
+        
+        best_flight = flights[0]
+        
+        price_history = PriceHistory(
+            route_id=route_id,
+            price=best_flight["price"],
+            currency=best_flight["currency"],
+            airline=best_flight.get("airline"),
+            flight_number=best_flight.get("flight_number"),
+            booking_url=best_flight.get("booking_url"),
+            api_source=best_flight["api_source"],
+            raw_data=best_flight.get("raw_data"),
+            checked_at=datetime.utcnow()
+        )
+        
+        db.add(price_history)
+        db.commit()
+        
+        analyzer = PriceAnalyzer(db)
+        analysis = analyzer.detect_price_drop(
+            route_id=route_id,
+            current_price=best_flight["price"],
+            currency=best_flight["currency"]
+        )
+        
+        result = {
+            "status": "success",
+            "route": f"{route.origin} → {route.destination}",
+            "price": best_flight["price"],
+            "currency": best_flight["currency"],
+            "api_source": best_flight["api_source"],
+            "airline": best_flight.get("airline"),
+            "total_flights_found": len(flights)
+        }
+        
+        if analysis:
+            alert = analyzer.create_alert(route_id, best_flight, analysis)
+            
+            dispatcher = AlertDispatcher()
+            alert_data = {
+                "id": alert.id,
+                "alert_type": alert.alert_type,
+                "origin": route.origin,
+                "destination": route.destination,
+                "departure_date": route.departure_date.strftime("%Y-%m-%d"),
+                "price": best_flight["price"],
+                "currency": best_flight["currency"],
+                "drop_percentage": analysis.get("drop_from_baseline"),
+                "airline": best_flight.get("airline"),
+                "booking_url": best_flight.get("booking_url")
+            }
+            
+            channels_sent = await dispatcher.send_alert(alert_data)
+            alert.channels_sent = channels_sent
+            alert.is_sent = len(channels_sent) > 0
+            db.commit()
+            
+            result["alert_created"] = True
+            result["alert_id"] = alert.id
+            result["drop_percentage"] = analysis.get("drop_from_baseline")
+            result["channels_sent"] = channels_sent
+        else:
+            result["alert_created"] = False
+            result["message"] = "No significant price drop detected"
+        
+        return result
+        
+    finally:
+        await aggregator.close_all()
+
+
 @router.get("/alerts", response_model=List[PriceAlertResponse])
 async def list_alerts(
     route_id: int | None = None,

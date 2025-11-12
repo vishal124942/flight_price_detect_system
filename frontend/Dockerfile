@@ -9,10 +9,13 @@ COPY package*.json ./
 # Install dependencies
 RUN npm ci
 
-# Copy source code
+# Copy source code and .env file
 COPY . .
 
-# Build the application
+# Ensure .env is present for build-time environment variables
+COPY .env .env
+
+# Build the application (Vite will use VITE_API_URL from .env)
 RUN npm run build
 
 # Production stage
