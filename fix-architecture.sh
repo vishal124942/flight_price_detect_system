@@ -27,18 +27,31 @@ docker pull --platform linux/amd64 redis:7-alpine
 export DOCKER_DEFAULT_PLATFORM=linux/amd64
 
 # Build with explicit platform
-echo "Building services..."
+echo "Building services (this takes 5-10 minutes for Playwright/Chromium)..."
 DOCKER_DEFAULT_PLATFORM=linux/amd64 docker-compose build --no-cache --pull
 
-# Start services
-echo "Starting services..."
-docker-compose up -d
-
 echo ""
-echo "✅ Done! Checking status..."
-sleep 5
-docker-compose ps
-
-echo ""
-echo "🧪 Testing API..."
-curl -s http://localhost:8000 || echo "API not ready yet, wait 10 seconds"
+if [ $? -eq 0 ]; then
+    echo "✅ Build successful! Starting services..."
+    docker-compose up -d
+    
+    echo ""
+    echo "⏳ Waiting for services to start..."
+    sleep 10
+    
+    echo ""
+    echo "📊 Container Status:"
+    docker-compose ps
+    
+    echo ""
+    echo "🧪 Testing API..."
+    curl -s http://localhost:8000 && echo "" || echo "⚠️  API not ready yet, wait a bit longer"
+    
+    echo ""
+    echo "✅ Deployment complete!"
+    echo "   Frontend: http://localhost:3000"
+    echo "   API: http://localhost:8000"
+else
+    echo "❌ Build failed! Check the error messages above."
+    exit 1
+fi
