@@ -78,6 +78,7 @@ services:
 
   frontend:
     build: ./frontend
+    platform: linux/amd64
     container_name: flight_monitor_frontend
     ports:
       - "3000:80"

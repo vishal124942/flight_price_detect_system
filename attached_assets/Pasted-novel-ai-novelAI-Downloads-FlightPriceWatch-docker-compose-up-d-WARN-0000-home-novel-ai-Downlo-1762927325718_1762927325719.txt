@@ -1,0 +1,106 @@
+novel_ai@novelAI:~/Downloads/FlightPriceWatch$ docker-compose up -d
+WARN[0000] /home/novel_ai/Downloads/FlightPriceWatch/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+[+] Running 12/12
+ ✔ postgres Pulled                                                                                                                                                                               36.4s 
+Compose can now delegate builds to bake for better performance.
+ To do so, set COMPOSE_BAKE=true.
+[+] Building 132.4s (33/45)                                                                                                                                                             docker:default
+ => [celery_worker internal] load build definition from Dockerfile                                                                                                                                0.1s
+ => => transferring dockerfile: 780B                                                                                                                                                              0.0s
+ => [api internal] load build definition from Dockerfile                                                                                                                                          0.1s
+ => => transferring dockerfile: 780B                                                                                                                                                              0.0s
+ => [celery_beat internal] load build definition from Dockerfile                                                                                                                                  0.1s
+ => => transferring dockerfile: 780B                                                                                                                                                              0.0s
+ => [celery_worker internal] load metadata for docker.io/library/python:3.11-slim                                                                                                                 3.4s
+ => [celery_beat internal] load .dockerignore                                                                                                                                                     0.0s
+ => => transferring context: 2B                                                                                                                                                                   0.0s
+ => [celery_worker internal] load .dockerignore                                                                                                                                                   0.0s
+ => => transferring context: 2B                                                                                                                                                                   0.0s
+ => [api internal] load .dockerignore                                                                                                                                                             0.0s
+ => => transferring context: 2B                                                                                                                                                                   0.0s
+ => [celery_worker 1/7] FROM docker.io/library/python:3.11-slim@sha256:e4676722fba839e2e5cdb844a52262b43e90e56dbd55b7ad953ee3615ad7534f                                                          17.2s
+ => => resolve docker.io/library/python:3.11-slim@sha256:e4676722fba839e2e5cdb844a52262b43e90e56dbd55b7ad953ee3615ad7534f                                                                         0.0s
+ => => sha256:b596083aa14d47c78a652138aa9b98607585499d7c7ec343ae378f6c5770822d 1.75kB / 1.75kB                                                                                                    0.0s
+ => => sha256:870925f757415a696459255b0a20b082e914cac42efaff4424b59e21bff80d5b 5.48kB / 5.48kB                                                                                                    0.0s
+ => => sha256:d7ecded7702a5dbf6d0f79a71edc34b534d08f3051980e2c948fba72db3197fc 29.78MB / 29.78MB                                                                                                 13.5s
+ => => sha256:1ee9c106547f05aa380c4cdec2837c546439943d73d965a3fc49f228dc8be993 1.29MB / 1.29MB                                                                                                    2.7s
+ => => sha256:f002d17b63fe84a7f8a66f20cfa63aec4f6cd2a44069f05b6296b0abfcf2a8e1 14.36MB / 14.36MB                                                                                                 14.6s
+ => => sha256:e4676722fba839e2e5cdb844a52262b43e90e56dbd55b7ad953ee3615ad7534f 10.37kB / 10.37kB                                                                                                  0.0s
+ => => sha256:65868b001a40155a1d3f5aa7f5a10ba02a7d55697301839dc047c9d549b670bc 248B / 248B                                                                                                        3.3s
+ => => extracting sha256:d7ecded7702a5dbf6d0f79a71edc34b534d08f3051980e2c948fba72db3197fc                                                                                                         1.9s
+ => => extracting sha256:1ee9c106547f05aa380c4cdec2837c546439943d73d965a3fc49f228dc8be993                                                                                                         0.2s
+ => => extracting sha256:f002d17b63fe84a7f8a66f20cfa63aec4f6cd2a44069f05b6296b0abfcf2a8e1                                                                                                         1.2s
+ => => extracting sha256:65868b001a40155a1d3f5aa7f5a10ba02a7d55697301839dc047c9d549b670bc                                                                                                         0.0s
+ => [celery_beat internal] load build context                                                                                                                                                     0.4s
+ => => transferring context: 4.06MB                                                                                                                                                               0.4s
+ => [api internal] load build context                                                                                                                                                             0.4s
+ => => transferring context: 4.06MB                                                                                                                                                               0.4s
+ => [celery_worker internal] load build context                                                                                                                                                   0.4s
+ => => transferring context: 4.06MB                                                                                                                                                               0.4s
+ => [api 2/7] WORKDIR /app                                                                                                                                                                        3.4s
+ => [celery_worker 3/7] RUN apt-get clean &&     rm -rf /var/lib/apt/lists/* &&     apt-get update --fix-missing &&     apt-get install -y --no-install-recommends     gcc     postgresql-clien  49.6s
+ => [celery_beat 4/7] COPY requirements.txt .                                                                                                                                                     0.0s
+ => [celery_beat 5/7] RUN pip install --no-cache-dir -r requirements.txt                                                                                                                         30.0s
+ => [api 6/7] COPY . .                                                                                                                                                                            0.1s
+ => [celery_beat 7/7] RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app                                                                                                             1.1s
+ => [celery_worker] exporting to image                                                                                                                                                            2.5s
+ => => exporting layers                                                                                                                                                                           2.4s
+ => => writing image sha256:646b5339d89049ac96212c1ddbd5ad33c3cb4ea7fa5d93be3449d42237e06945                                                                                                      0.0s
+ => => naming to docker.io/library/flightpricewatch-celery_worker                                                                                                                                 0.0s
+ => [api] exporting to image                                                                                                                                                                      2.5s
+ => => exporting layers                                                                                                                                                                           2.4s
+ => => writing image sha256:c07e46ad97333fd574531bad2e346e68583e390e3da1f326e94b59517137d351                                                                                                      0.0s
+ => => naming to docker.io/library/flightpricewatch-api                                                                                                                                           0.0s
+ => [celery_beat] exporting to image                                                                                                                                                              2.5s
+ => => exporting layers                                                                                                                                                                           2.4s
+ => => writing image sha256:613ad099ea64272d014a82c68f8b416dc469103bf60e962db736f29afde84536                                                                                                      0.0s
+ => => naming to docker.io/library/flightpricewatch-celery_beat                                                                                                                                   0.0s
+ => [celery_beat] resolving provenance for metadata file                                                                                                                                          0.0s
+ => [celery_worker] resolving provenance for metadata file                                                                                                                                        0.0s
+ => [api] resolving provenance for metadata file                                                                                                                                                  0.0s
+ => [frontend internal] load build definition from Dockerfile                                                                                                                                     0.0s
+ => => transferring dockerfile: 494B                                                                                                                                                              0.0s
+ => [frontend internal] load metadata for docker.io/library/node:20-alpine                                                                                                                        5.2s
+ => [frontend internal] load metadata for docker.io/library/nginx:alpine                                                                                                                          5.2s
+ => [frontend internal] load .dockerignore                                                                                                                                                        0.0s
+ => => transferring context: 2B                                                                                                                                                                   0.0s
+ => [frontend builder 1/6] FROM docker.io/library/node:20-alpine@sha256:6178e78b972f79c335df281f4b7674a2d85071aae2af020ffa39f0a770265435                                                         17.0s
+ => => resolve docker.io/library/node:20-alpine@sha256:6178e78b972f79c335df281f4b7674a2d85071aae2af020ffa39f0a770265435                                                                           0.0s
+ => => sha256:60e45a9660cfaebbbac9bba98180aa28b3966b7f2462d132c46f51a1f5b25a64 42.75MB / 42.75MB                                                                                                 15.5s
+ => => sha256:e74e4ed823e9560b3fe51c0cab47dbfdfc4b12453604319408ec58708fb9e720 1.26MB / 1.26MB                                                                                                    1.6s
+ => => sha256:da04d522c98fe12816b2bcddf8413fca73645f8fa60f287c672f58bcc7f0fa38 444B / 444B                                                                                                        0.9s
+ => => sha256:6178e78b972f79c335df281f4b7674a2d85071aae2af020ffa39f0a770265435 7.67kB / 7.67kB                                                                                                    0.0s
+ => => sha256:be8d32d651b3e0c9c2b28fdc1d3888408125d703232013cff955344d052027e5 1.72kB / 1.72kB                                                                                                    0.0s
+ => => sha256:2b56f2779663b9e1a77bdb5235dc31f1a81e534ccab1c1b35c716a8db79eeab9 6.42kB / 6.42kB                                                                                                    0.0s
+ => => extracting sha256:60e45a9660cfaebbbac9bba98180aa28b3966b7f2462d132c46f51a1f5b25a64                                                                                                         1.2s
+ => => extracting sha256:e74e4ed823e9560b3fe51c0cab47dbfdfc4b12453604319408ec58708fb9e720                                                                                                         0.0s
+ => => extracting sha256:da04d522c98fe12816b2bcddf8413fca73645f8fa60f287c672f58bcc7f0fa38                                                                                                         0.0s
+ => [frontend internal] load build context                                                                                                                                                        0.0s
+ => => transferring context: 622.94kB                                                                                                                                                             0.0s
+ => [frontend stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:b3c656d55d7ad751196f21b7fd2e8d4da9cb430e32f646adcf92441b72f82b14                                                           12.7s
+ => => resolve docker.io/library/nginx:alpine@sha256:b3c656d55d7ad751196f21b7fd2e8d4da9cb430e32f646adcf92441b72f82b14                                                                             0.0s
+ => => sha256:b3c656d55d7ad751196f21b7fd2e8d4da9cb430e32f646adcf92441b72f82b14 10.33kB / 10.33kB                                                                                                  0.0s
+ => => sha256:d4918ca78576a537caa7b0c043051c8efc1796de33fee8724ee0fff4a1cabed9 10.96kB / 10.96kB                                                                                                  0.0s
+ => => sha256:667473807103639a0aca5b49534a216d2b64f0fb868aaa801f023da0cdd781c7 2.50kB / 2.50kB                                                                                                    0.0s
+ => => sha256:8f6a6833e95d43ac524f1f9c5e7c1316c1f3b8e7ae5ba3db4e54b0c5b910e80a 1.84MB / 1.84MB                                                                                                    2.2s
+ => => sha256:194fa24e147df0010e146240d3b4bd25d04180c523dc717e4645b269991483e3 628B / 628B                                                                                                        2.3s
+ => => extracting sha256:8f6a6833e95d43ac524f1f9c5e7c1316c1f3b8e7ae5ba3db4e54b0c5b910e80a                                                                                                         0.1s
+ => => sha256:df413d6ebdc834bccf63178455d406c4d25e2c2d38d2c1ab79ee5494b18e5624 403B / 403B                                                                                                        3.2s
+ => => sha256:3eaba6cd10a374d9ed629c26d76a5258e20ddfa09fcef511c98aa620dcf3fae4 955B / 955B                                                                                                        2.9s
+ => => extracting sha256:194fa24e147df0010e146240d3b4bd25d04180c523dc717e4645b269991483e3                                                                                                         0.0s
+ => => extracting sha256:3eaba6cd10a374d9ed629c26d76a5258e20ddfa09fcef511c98aa620dcf3fae4                                                                                                         0.0s
+ => => sha256:d9a55dab5954588333096b28b351999099bea5eb3c68c10e99f175b12c97198d 1.21kB / 1.21kB                                                                                                    3.7s
+ => => extracting sha256:df413d6ebdc834bccf63178455d406c4d25e2c2d38d2c1ab79ee5494b18e5624                                                                                                         0.0s
+ => => sha256:ff8a36d5502a57c3fc8eeff48e578ab433a03b1dd528992ba0d966ddf853309a 1.40kB / 1.40kB                                                                                                    4.0s
+ => => extracting sha256:d9a55dab5954588333096b28b351999099bea5eb3c68c10e99f175b12c97198d                                                                                                         0.0s
+ => => sha256:bdabb0d442710d667f4fd871b5fd215cc2a430a95b192bc508bf945b8e60999b 16.97MB / 16.97MB                                                                                                 12.1s
+ => => extracting sha256:ff8a36d5502a57c3fc8eeff48e578ab433a03b1dd528992ba0d966ddf853309a                                                                                                         0.0s
+ => => extracting sha256:bdabb0d442710d667f4fd871b5fd215cc2a430a95b192bc508bf945b8e60999b                                                                                                         0.4s
+ => [frontend builder 2/6] WORKDIR /app                                                                                                                                                           2.2s
+ => [frontend builder 3/6] COPY package*.json ./                                                                                                                                                  0.0s
+ => ERROR [frontend builder 4/6] RUN npm ci                                                                                                                                                       0.2s
+------
+ > [frontend builder 4/6] RUN npm ci:
+0.183 exec /bin/sh: exec format error
+------
+failed to solve: process "/bin/sh -c npm ci" did not complete successfully: exit code: 255
