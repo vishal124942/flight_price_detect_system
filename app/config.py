@@ -44,6 +44,16 @@ class Settings(BaseSettings):
     ERROR_FARE_THRESHOLD: float = 40.0
     BASELINE_DAYS: int = 30
     
+    # Web Scraper (Fallback)
+    ENABLE_SCRAPER: bool = True
+    SCRAPER_PROXIES: str = ""
+    
+    @property
+    def get_scraper_proxies(self):
+        if self.SCRAPER_PROXIES:
+            return [p.strip() for p in self.SCRAPER_PROXIES.split(",") if p.strip()]
+        return []
+    
     class Config:
         env_file = ".env"
         case_sensitive = True

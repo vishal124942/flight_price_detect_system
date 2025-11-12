@@ -26,3 +26,4 @@ sendgrid
 sqlalchemy
 structlog
 uvicorn
+playwright==1.40.0

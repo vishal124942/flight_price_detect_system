@@ -1,5 +1,6 @@
 from app.models.database import Base, engine, get_db
 from app.models.models import MonitoredRoute, PriceHistory, PriceAlert, PriceBaseline
+from app.models.system_logs import SystemLog
 
 __all__ = [
     "Base",
@@ -9,4 +10,5 @@ __all__ = [
     "PriceHistory",
     "PriceAlert",
     "PriceBaseline",
+    "SystemLog",
 ]

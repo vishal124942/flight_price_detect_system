@@ -7,8 +7,8 @@ This is a production-ready flight price monitoring system built for Docker deplo
 ## Project Status
 
 - **Created**: November 5, 2025
-- **Updated**: November 5, 2025 - Added modern React frontend
-- **Status**: Complete with frontend and backend - ready for client delivery
+- **Updated**: November 12, 2025 - Added web scraping fallback, proxy support, enhanced monitoring
+- **Status**: Production-ready with all enterprise features - ready for deployment
 - **Target Deployment**: Docker Compose (not Replit-native)
 
 ## Architecture
@@ -104,24 +104,48 @@ See `DOCKER_QUICK_START.md` for detailed troubleshooting.
 
 ## Key Features Implemented
 
+### Frontend
 ✅ Modern React frontend with TypeScript and Tailwind CSS
 ✅ Dashboard with statistics and recent alerts
 ✅ Routes management UI (add, view, delete)
 ✅ Alerts page with filtering
 ✅ Responsive design (mobile, tablet, desktop)
+
+### Flight Data Sources
 ✅ Multi-API flight search (Kiwi, Amadeus, Duffel)
-✅ PostgreSQL database with full schema
-✅ Redis caching layer
-✅ Price baseline calculation
-✅ Drop detection with configurable thresholds
-✅ Error fare identification
-✅ Telegram alerts
-✅ Email alerts (SendGrid/Resend)
-✅ Webhook alerts
+✅ **Web scraping fallback** (Playwright) - activates only when ALL APIs fail
+✅ **Proxy rotation support** for scraping
+✅ **Retry logic with exponential backoff** (3 attempts, 2s/4s/8s delays)
+✅ Random user-agent rotation
+
+### Database
+✅ PostgreSQL with complete schema (5 tables)
+✅ `monitored_routes` - Route configurations
+✅ `price_history` - Price snapshots with API source tracking
+✅ `price_baselines` - Statistical baselines (avg, min, max)
+✅ `price_alerts` - Alert records with channel tracking
+✅ `system_logs` - System activity and error logging
+✅ Alembic migrations for schema versioning
+✅ Performance indices on all key queries
+
+### Price Analysis
+✅ **Baseline calculation** - Rolling 30-day averages (configurable)
+✅ **Drop detection** - Multiple methods (baseline, recent, min)
+✅ **Error fare flagging** - 40%+ drops flagged as mistake fares
+✅ **Confidence scoring** - Based on sample count and drop magnitude
+✅ Configurable thresholds per route
+
+### Monitoring & Alerts
+✅ **Configurable scan intervals** - Celery Beat scheduler (.env config)
+✅ **Queue-based processing** - Async Celery workers
+✅ Multi-channel alerts (Telegram, Email, Webhook)
+✅ Alert tracking (channels_sent, is_sent, sent_at)
+✅ **System logging to database** - All events tracked with rollback safety
+
+### Infrastructure
+✅ Redis caching and message broker
 ✅ REST API with full CRUD
-✅ Celery workers and scheduler
-✅ Docker Compose configuration (6 services)
-✅ Alembic migrations
+✅ Docker Compose (6 services)
 ✅ Unit tests (21 tests, all passing)
 ✅ Comprehensive documentation
 

@@ -277,12 +277,22 @@ class DuffelAPI(FlightAPIBase):
 
 
 class FlightAPIAggregator:
-    def __init__(self):
+    def __init__(self, enable_scraper: bool = True, proxies: Optional[List[str]] = None):
         self.apis = [
             KiwiAPI(),
             AmadeusAPI(),
             DuffelAPI()
         ]
+        self.enable_scraper = enable_scraper
+        self.scraper = None
+        if enable_scraper:
+            try:
+                from app.services.web_scraper import ScraperWithFallback
+                self.scraper = ScraperWithFallback(proxies)
+                logger.info("Web scraper enabled as fallback")
+            except ImportError:
+                logger.warning("Playwright not installed - scraper disabled")
+                self.enable_scraper = False
     
     async def search_all(
         self,
@@ -301,15 +311,39 @@ class FlightAPIAggregator:
         results = await asyncio.gather(*tasks, return_exceptions=True)
         
         all_flights = []
-        for result in results:
-            if isinstance(result, list):
-                all_flights.extend(result)
+        api_failures = []
+        api_successes = []
+        
+        for idx, result in enumerate(results):
+            if isinstance(result, Exception):
+                api_failures.append(self.apis[idx].__class__.__name__)
+                logger.warning(f"API {self.apis[idx].__class__.__name__} failed: {str(result)}")
+            elif isinstance(result, list):
+                api_successes.append(self.apis[idx].__class__.__name__)
+                if len(result) > 0:
+                    all_flights.extend(result)
+        
+        all_apis_failed = len(api_failures) == len(self.apis)
+        
+        if all_apis_failed and self.enable_scraper and self.scraper:
+            logger.warning("All APIs failed - falling back to web scraper")
+            try:
+                scraped_flights = await self.scraper.search_flights(
+                    origin, destination, departure_date, return_date, adults, cabin_class
+                )
+                if scraped_flights:
+                    all_flights.extend(scraped_flights)
+                    logger.info(f"Scraper returned {len(scraped_flights)} flights as fallback")
+            except Exception as e:
+                logger.error(f"Scraper fallback failed: {str(e)}")
         
         all_flights.sort(key=lambda x: x.get("price", float('inf')))
         
-        logger.info(f"Aggregated {len(all_flights)} total flights from all APIs")
+        logger.info(f"Aggregated {len(all_flights)} total flights from all sources")
         return all_flights
     
     async def close_all(self):
         for api in self.apis:
             await api.close()
+        if self.scraper:
+            await self.scraper.close()
