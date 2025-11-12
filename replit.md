@@ -196,7 +196,9 @@ All configuration via `.env` file:
 
 - LSP diagnostics present are mostly type hints - non-blocking
 - API is running successfully on port 5000 (local test)
-- Docker deployment tested and working
+- Docker deployment tested and working (AMD64/x86_64 architecture)
+- **Full Linux compatibility** with automated setup script
+- **Web scraping with Playwright** - all browser dependencies included
 - All core features implemented and functional
 - Ready for client handoff
 
@@ -225,3 +227,8 @@ All configuration via `.env` file:
 - Frontend works with both local development and Docker deployment
 - **Tailwind CSS v3.4** required (v4 has breaking changes with gradient utilities)
 - Complete API documentation available in `BOLT_NEW_PROMPT.md` for frontend rebuilds
+- **Linux deployment**: Docker configured for AMD64/x86_64 (Intel/AMD processors)
+- **Automated setup**: Use `setup_linux.sh` for native Linux deployment
+- **Playwright browser**: Chromium auto-installed with all dependencies in Docker
+- **See `LINUX_DEPLOYMENT.md`** for complete deployment guide
+- **See `DOCKER_FIX.md`** for architecture troubleshooting
