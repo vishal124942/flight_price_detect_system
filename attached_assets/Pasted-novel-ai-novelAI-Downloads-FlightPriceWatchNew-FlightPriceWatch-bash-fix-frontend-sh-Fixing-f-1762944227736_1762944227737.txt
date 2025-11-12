@@ -1,0 +1,106 @@
+novel_ai@novelAI:~/Downloads/FlightPriceWatchNew/FlightPriceWatch$ bash fix-frontend.sh 
+🔧 Fixing frontend architecture issue...
+Removing all Node images...
+Untagged: node:20-alpine
+Untagged: node@sha256:6178e78b972f79c335df281f4b7674a2d85071aae2af020ffa39f0a770265435
+Deleted: sha256:2b56f2779663b9e1a77bdb5235dc31f1a81e534ccab1c1b35c716a8db79eeab9
+Removing all Nginx images...
+Untagged: nginx:alpine
+Untagged: nginx@sha256:b3c656d55d7ad751196f21b7fd2e8d4da9cb430e32f646adcf92441b72f82b14
+Deleted: sha256:d4918ca78576a537caa7b0c043051c8efc1796de33fee8724ee0fff4a1cabed9
+Cleaning frontend build cache...
+ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
+zn484mfx1pxvyplb5iupkr98g*                      true            1.33kB          3 minutes ago
+ux9ze61myezz0z2n3oavq0ndr*                      true    0B              3 minutes ago
+3u2468pwwt95oc9ch5sh414j1*                      true    6.859MB         3 minutes ago
+2j84gs2qm80ojym5qwmyct6k4*                      true    0B              3 minutes ago
+5zgsvdgl7vjs7z9yy2sask9j0                       true    191.5kB         3 minutes ago
+4wen27gkxivl51kadr73dzz6h                       true    6.869MB         3 minutes ago
+ngz00tnaiuwnfwk0s2gt8sxno*                      true    0B              3 minutes ago
+z9yex6a1xmt0zc059n9bqn7pl*                      true    1.33kB          3 minutes ago
+21g5dhu31su4qmzn9lxpo0c2g*                      true    1.33kB          3 minutes ago
+n6tw7cs060bzkkh6k22kdcc2z*                      true    0B              3 minutes ago
+yqwkrrrg3kageshougea5as19                       true    0B              3 minutes ago
+sxgbcgdqw8i0qd8qev5s63yyv*                      true    455B            3 minutes ago
+2o7jc9ujari3g8ig4okqclv23                       true    0B              3 minutes ago
+4yj43ronyqxb739rbx89xdvx2*                      true    621.5kB         3 minutes ago
+qzmkz61m58oeuhvz86vz67vxm*                      true    6.859MB         3 minutes ago
+lmw47ootsn6n40w3qeegonanc*                      true    6.859MB         3 minutes ago
+5dwd511a2sruz6jf3r3oa5qd3                       true    6.859MB         3 minutes ago
+qrgn3yv72yjjzktk758s2bux5                       true    0B              3 minutes ago
+qp6pxzpe7wixqj90clseb3a9r                       true    0B              3 minutes ago
+urojw05ddeni2wherm28ej0hb                       true    528.8MB         3 minutes ago
+r0rtlghwkxal761qfl717ye1a                       true    220.1MB         3 minutes ago
+lfxkyvmguh3djysriq8n6upmv                       true    0B              3 minutes ago
+i1140rd8y9evlv4me9yxmcbrl                       true    0B              3 minutes ago
+y7tqtg2rbu06insv3fblqqk4b                       true    457B            3 minutes ago
+anje5f15umjuzh0qtir987ztz                       true    0B              3 minutes ago
+ih862m417g8jv377157c6c4ra                       true    0B              3 minutes ago
+ldng5j36dt94dla4th5cizdjf                       true    540.4MB         3 minutes ago
+tfwj6rcj0ml7mpnbz71kp27g8                       true    0B              3 minutes ago
+kugvtmtlyacrez31uri0a3bai                       true    0B              3 minutes ago
+p6llzngrnd6zg9mrzkksumfav                       true    0B              3 minutes ago
+rlqjudfezl034edlef5y2hpkk                       true    0B              3 minutes ago
+ixlc3es0lm95b4vipdnh8tdhh                       true    0B              3 minutes ago
+5cm9vna0g4pqd4icf0j7iy13j                       true    0B              3 minutes ago
+q2f549w034a8ho5lkxua2l03y                       true    0B              6 minutes ago
+rt1s0g2lplkmqulqp6f196ce2                       true    0B              6 minutes ago
+mdu2t869qdv0i2atdpaap7htq                       true    0B              6 minutes ago
+Total:  1.324GB
+Pulling AMD64 node and nginx images...
+20-alpine: Pulling from library/node
+2d35ebdb57d9: Already exists 
+60e45a9660cf: Pull complete 
+e74e4ed823e9: Pull complete 
+da04d522c98f: Pull complete 
+Digest: sha256:6178e78b972f79c335df281f4b7674a2d85071aae2af020ffa39f0a770265435
+Status: Downloaded newer image for node:20-alpine
+docker.io/library/node:20-alpine
+alpine: Pulling from library/nginx
+2d35ebdb57d9: Already exists 
+8f6a6833e95d: Pull complete 
+194fa24e147d: Pull complete 
+3eaba6cd10a3: Pull complete 
+df413d6ebdc8: Pull complete 
+d9a55dab5954: Pull complete 
+ff8a36d5502a: Pull complete 
+bdabb0d44271: Pull complete 
+Digest: sha256:b3c656d55d7ad751196f21b7fd2e8d4da9cb430e32f646adcf92441b72f82b14
+Status: Downloaded newer image for nginx:alpine
+docker.io/library/nginx:alpine
+
+Verifying node:20-alpine architecture...
+        "Architecture": "amd64",
+        "Os": "linux",
+
+Verifying nginx:alpine architecture...
+        "Architecture": "amd64",
+        "Os": "linux",
+
+Building frontend...
+WARN[0000] /home/novel_ai/Downloads/FlightPriceWatchNew/FlightPriceWatch/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+Compose can now delegate builds to bake for better performance.
+ To do so, set COMPOSE_BAKE=true.
+[+] Building 3.6s (10/14)                                                                                                                                                               docker:default
+ => [frontend internal] load build definition from Dockerfile                                                                                                                                     0.0s
+ => => transferring dockerfile: 494B                                                                                                                                                              0.0s
+ => [frontend internal] load metadata for docker.io/library/nginx:alpine                                                                                                                          1.8s
+ => [frontend internal] load metadata for docker.io/library/node:20-alpine                                                                                                                        2.2s
+ => [frontend internal] load .dockerignore                                                                                                                                                        0.0s
+ => => transferring context: 2B                                                                                                                                                                   0.0s
+ => [frontend builder 1/6] FROM docker.io/library/node:20-alpine@sha256:6178e78b972f79c335df281f4b7674a2d85071aae2af020ffa39f0a770265435                                                          0.1s
+ => => resolve docker.io/library/node:20-alpine@sha256:6178e78b972f79c335df281f4b7674a2d85071aae2af020ffa39f0a770265435                                                                           0.0s
+ => [frontend stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:b3c656d55d7ad751196f21b7fd2e8d4da9cb430e32f646adcf92441b72f82b14                                                            0.6s
+ => => resolve docker.io/library/nginx:alpine@sha256:b3c656d55d7ad751196f21b7fd2e8d4da9cb430e32f646adcf92441b72f82b14                                                                             0.0s
+ => [frontend internal] load build context                                                                                                                                                        0.0s
+ => => transferring context: 623.31kB                                                                                                                                                             0.0s
+ => [frontend builder 2/6] WORKDIR /app                                                                                                                                                           1.0s
+ => [frontend builder 3/6] COPY package*.json ./                                                                                                                                                  0.0s
+ => ERROR [frontend builder 4/6] RUN npm ci                                                                                                                                                       0.2s
+------
+ > [frontend builder 4/6] RUN npm ci:
+0.175 exec /bin/sh: exec format error
+------
+failed to solve: process "/bin/sh -c npm ci" did not complete successfully: exit code: 255
+❌ Frontend build failed!
+novel_ai@novelAI:~/Downloads/FlightPriceWatchNew/FlightPriceWatch$ 
